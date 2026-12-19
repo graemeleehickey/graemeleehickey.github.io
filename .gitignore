@@ -1,0 +1,7 @@
+.DS_Store
+.quarto/
+.Rhistory
+.RData
+.Rproj.user/
+_site/
+docs/search.json

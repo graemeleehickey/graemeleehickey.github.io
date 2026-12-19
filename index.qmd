@@ -1,0 +1,209 @@
+---
+pagetitle: "Statistical software in R"
+description: "R packages and worked examples for adaptive clinical trials, Bayesian borrowing, joint modelling, and survival analysis."
+---
+
+```{=html}
+<nav id="top" class="wrap" aria-label="Main">
+  <a class="mark" href="#top" aria-label="Graeme L. Hickey, home">
+    <svg viewBox="0 0 38 32" width="36" height="32" fill="none" aria-hidden="true">
+      <path d="M1 5h10v6h9v8h9v7h8" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/>
+      <circle cx="29" cy="26" r="4.5" fill="#da632d" />
+    </svg>GLH
+  </a>
+  <a href="#packages">R packages</a>
+  <a href="#example">Worked example</a>
+  <a class="external" href="https://github.com/graemeleehickey">GitHub</a>
+</nav>
+```
+
+<main>
+
+::::: {.intro}
+:::: {.wrap .hero}
+::: {.bio}
+
+[Biostatistician]{.eyebrow}
+
+# Graeme L. Hickey
+
+I develop open-source R packages for designing clinical trials and analysing longitudinal and time-to-event data.
+
+[Explore packages [↓]{aria-hidden="true"}](#packages){.button} [ORCID](https://orcid.org/0000-0002-4989-0054){.external}
+
+:::
+
+```{=html}
+<div class="honeycomb" role="group" aria-label="Jump to a package">
+  <a href="#bayesDP"><img src="logos/bayesDP.svg" alt="bayesDP"></a>
+  <a href="#adaptDiag"><img src="logos/adaptDiag.png" alt="adaptDiag"></a>
+  <a href="#joineR"><img src="logos/joineR.png" alt="joineR"></a>
+  <a href="#goldilocks"><img src="logos/goldilocks.png" alt="goldilocks"></a>
+  <a href="#joineRML"><img src="logos/joineRML.png" alt="joineRML"></a>
+  <a href="#asaData"><img src="logos/asaData.png" alt="asaData"></a>
+  <a href="#rqualify"><img src="logos/rqualify.png" alt="rqualify"></a>
+</div>
+```
+
+::::
+:::::
+
+::::::: {.wrap .directory}
+
+## R packages {#packages}
+
+:::::: {.group}
+
+### Clinical trials
+
+::::: {.entries}
+:::: {#goldilocks .package}
+
+#### [goldilocks](https://graemeleehickey.github.io/goldilocks/)
+
+Simulate adaptive trials with time-to-event or fixed-time binary endpoints. Compare stopping rules on the same simulated trials to see how they affect power and expected sample size.
+
+[Calibrating stopping rules](https://graemeleehickey.github.io/goldilocks/articles/calibrating-stopping-rules.html) [CRAN](https://cran.r-project.org/package=goldilocks) [GitHub](https://github.com/graemeleehickey/goldilocks)
+
+::::
+
+:::: {#adaptDiag .package}
+
+#### [adaptDiag](https://graemeleehickey.github.io/adaptDiag/)
+
+Design a diagnostic accuracy study with interim decisions based on sensitivity, specificity, or both. Explore how disease prevalence affects power and average sample size.
+
+[GeneSearch assay example](https://graemeleehickey.github.io/adaptDiag/articles/julian.html) [CRAN](https://cran.r-project.org/package=adaptDiag) [GitHub](https://github.com/graemeleehickey/adaptDiag)
+
+::::
+
+:::: {#bayesDP .package}
+
+#### [bayesDP](https://graemeleehickey.github.io/bayesDP/)
+
+Borrow information from historical studies in one- or two-arm trials. Specify a discount weight or let the agreement between current and historical data determine how much to borrow.
+
+[Guide to borrowing](https://graemeleehickey.github.io/bayesDP/articles/borrowing.html) [CRAN](https://cran.r-project.org/package=bayesDP) [GitHub](https://github.com/graemeleehickey/bayesDP)
+
+::::
+:::::
+::::::
+
+:::::: {.group}
+
+### Joint modelling
+
+::::: {.entries}
+:::: {#joineR .package}
+
+#### [joineR](https://graemeleehickey.github.io/joineR/)
+
+Model a single continuous longitudinal outcome jointly with time to an event. For competing risks, relate the trajectory to each cause-specific hazard.
+
+[Competing risks in the SANAD trial](https://graemeleehickey.github.io/joineR/articles/competing-risks.html) [CRAN](https://cran.r-project.org/package=joineR) [GitHub](https://github.com/graemeleehickey/joineR)
+
+::::
+
+:::: {#joineRML .package}
+
+#### [joineRML](https://graemeleehickey.github.io/joineRML/)
+
+Fit a joint model for several continuous longitudinal outcomes and a time-to-event outcome. The heart valve example relates changes in valve gradient and left ventricular mass index to survival.
+
+[Heart valve analysis](https://graemeleehickey.github.io/joineRML/articles/joineRML.html#heart-valve-data) [CRAN](https://cran.r-project.org/package=joineRML) [GitHub](https://github.com/graemeleehickey/joineRML)
+
+::::
+:::::
+::::::
+
+:::::: {.group}
+
+### Tools and data
+
+::::: {.entries}
+:::: {#asaData .package}
+
+#### [asaData](https://github.com/graemeleehickey/asaData)
+
+Import 16 datasets from the first two editions of *Applied Survival Analysis*. This unofficial companion package reads the original archives and checks the imported data.
+
+[Browse datasets](https://github.com/graemeleehickey/asaData#datasets) [GitHub](https://github.com/graemeleehickey/asaData)
+
+::::
+
+:::: {#rqualify .package}
+
+#### [rqualify](https://medtronic-biostatistics.github.io/rqualify/)
+
+Document the computing environment and the results of tests on R and its base and recommended packages. I co-authored this package with Donnie Musgrove and Marc Schwartz.
+
+[Generating a qualification report](https://medtronic-biostatistics.github.io/rqualify/articles/usage.html) [CRAN](https://cran.r-project.org/package=rqualify) [GitHub](https://github.com/Medtronic-Biostatistics/rqualify)
+
+::::
+:::::
+::::::
+:::::::
+
+:::::: {.example-band}
+::::: {.wrap #example}
+
+[Worked example · bayesDP]{.eyebrow}
+
+## How much should we borrow?
+
+:::: {.demo}
+::: {.story}
+
+Suppose 12 of 60 participants in a trial have an event within a year, compared with 10 of 100 in a historical study. Everyone has complete follow-up.
+
+At half weight, the historical data contribute the equivalent of 5 events among 50 participants. With a uniform prior, this reduces the posterior mean of the one-year event risk from 21.0% to 16.1%.
+
+Move the slider to vary the weight. At full borrowing, both studies contribute equally per participant. How much borrowing is appropriate depends on how comparable the studies are.
+
+[How bayesDP estimates the weight →](https://graemeleehickey.github.io/bayesDP/articles/borrowing.html)
+
+:::
+
+{{< include _borrowing.qmd >}}
+
+::::
+
+<details>
+<summary>Reproduce the example in R</summary>
+
+For a prespecified weight α and a Beta(1, 1) prior, the posterior is Beta(13 + 10α, 49 + 90α). The figure shows its density and equal-tailed 95% credible interval. Set `alpha` to the slider value to compare the exact results with draws from [`bdpbinomial()`](https://graemeleehickey.github.io/bayesDP/reference/bdpbinomial.html).
+
+```r
+alpha <- 0.50
+a <- 13 + 10 * alpha
+b <- 49 + 90 * alpha
+a / (a + b)
+qbeta(c(0.025, 0.975), a, b)
+
+set.seed(4301)
+fit <- bayesDP::bdpbinomial(
+  y_t = 12, N_t = 60,
+  y0_t = 10, N0_t = 100,
+  a0 = 1, b0 = 1,
+  method = "fixed",
+  fix_alpha = TRUE,
+  alpha_max = alpha,
+  number_mcmc = 100000
+)
+draws <- fit$final$posterior
+mean(draws)
+quantile(draws, c(0.025, 0.975))
+
+sessionInfo()
+```
+
+</details>
+
+:::::
+::::::
+
+</main>
+
+::: {.wrap .endlinks}
+[GitHub](https://github.com/graemeleehickey){.external} [ORCID](https://orcid.org/0000-0002-4989-0054){.external} [Back to top ↑](#top)
+:::

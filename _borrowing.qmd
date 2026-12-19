@@ -1,0 +1,72 @@
+```{r}
+#| label: posterior-curves
+#| results: asis
+# Compute every slider position in R. The browser only selects a curve.
+risk <- seq(0, 0.5, length.out = 251)
+weights <- seq(0, 1, by = 0.05)
+percent <- function(p) sprintf("%.1f%%", 100 * p)
+
+curves <- lapply(weights, function(w) {
+  a <- 1 + 12 + w * 10
+  b <- 1 + 48 + w * 90
+  interval <- qbeta(c(0.025, 0.975), a, b)
+  # Plot 0 to 50% risk and density 0 to 16 on common axes.
+  xy <- sprintf("%.1f,%.2f", 34 + 880 * risk, 192 - 11 * dbeta(risk, a, b))
+  list(weight = sprintf("%.2f", w), mean = percent(a / (a + b)),
+       interval = paste(percent(interval), collapse = "–"),
+       path = paste0("M", paste(xy, collapse = " ")))
+})
+cat('<script type="application/json" id="curves">',
+    jsonlite::toJSON(curves, auto_unbox = TRUE), '</script>\n')
+```
+
+```{=html}
+<div class="chart">
+  <div class="control">
+    <label for="weight">Historical weight (α)</label>
+    <output for="weight" id="alpha">0.50</output>
+  </div>
+  <input id="weight" type="range" min="0" max="1" value="0.5" step="0.05">
+  <div class="limits"><span>0 · No borrowing</span><span>1 · Full borrowing</span></div>
+  <svg viewBox="0 0 500 248" role="img" aria-labelledby="plot-title plot-desc">
+    <title id="plot-title">Posterior density of one-year event risk</title>
+    <desc id="plot-desc">The solid curve uses the selected historical weight. The dashed curve shows the posterior with no borrowing.</desc>
+    <g stroke="#dfe6eb" fill="none"><path d="M34 27H474 M34 82H474 M34 137H474"/></g>
+    <g text-anchor="end">
+      <text x="25" y="32">15</text><text x="25" y="87">10</text>
+      <text x="25" y="142">5</text><text x="25" y="197">0</text>
+    </g>
+    <path id="area" fill="#dfeefd"/>
+    <path id="reference" fill="none" stroke="#bc5126" stroke-dasharray="6 5" stroke-width="2.7"/>
+    <path id="density" fill="none" stroke="#1759ac" stroke-width="3"/>
+    <path d="M34 192H474" stroke="#7e93a7"/>
+    <g text-anchor="middle">
+      <text x="34" y="214">0%</text><text x="122" y="214">10%</text>
+      <text x="210" y="214">20%</text><text x="298" y="214">30%</text>
+      <text x="386" y="214">40%</text><text x="474" y="214">50%</text>
+      <text x="254" y="242">One-year event risk</text>
+    </g>
+    <text x="474" y="19" text-anchor="end">Posterior density</text>
+  </svg>
+  <div class="key"><span>Selected weight</span><span>No borrowing</span></div>
+  <div class="stats" aria-live="polite" aria-atomic="true">
+    <div>Posterior mean<strong id="mean"></strong></div>
+    <div>95% credible interval<strong id="interval"></strong></div>
+  </div>
+</div>
+<script>
+  const curves = JSON.parse(document.getElementById('curves').textContent);
+  const slider = document.getElementById('weight');
+  document.getElementById('reference').setAttribute('d', curves[0].path);
+  function updateChart() {
+    const curve = curves[Math.round(slider.value * (curves.length - 1))];
+    document.getElementById('area').setAttribute('d', curve.path + 'Z');
+    document.getElementById('density').setAttribute('d', curve.path);
+    document.getElementById('alpha').value = curve.weight;
+    document.getElementById('mean').textContent = curve.mean;
+    document.getElementById('interval').textContent = curve.interval;
+  }
+  slider.addEventListener('input', updateChart);
+  updateChart();
+</script>
+```

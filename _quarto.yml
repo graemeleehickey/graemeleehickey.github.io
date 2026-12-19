@@ -1,0 +1,26 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+
+website:
+  title: "Graeme L. Hickey"
+  search: false
+
+lang: en-GB
+format:
+  html:
+    theme: none
+    minimal: true
+    css: styles.css
+    embed-resources: true
+    toc: false
+    anchor-sections: false
+    section-divs: false
+    title-block-style: none
+    code-copy: false
+    fig-format: svg
+execute:
+  echo: false
+  warning: true
