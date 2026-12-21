@@ -36,7 +36,7 @@ I develop open-source R packages for designing clinical trials and analysing lon
 ```{=html}
 <div class="honeycomb" role="group" aria-label="Jump to a package">
   <a href="#bayesDP"><img src="logos/bayesDP.svg" alt="bayesDP"></a>
-  <a href="#adaptDiag"><img src="logos/adaptDiag.png" alt="adaptDiag"></a>
+  <a href="#adaptDiag"><img src="logos/adaptDiag.svg" alt="adaptDiag"></a>
   <a href="#joineR"><img src="logos/joineR.png" alt="joineR"></a>
   <a href="#goldilocks"><img src="logos/goldilocks.png" alt="goldilocks"></a>
   <a href="#joineRML"><img src="logos/joineRML.png" alt="joineRML"></a>
