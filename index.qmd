@@ -35,14 +35,26 @@ I develop open-source R packages for designing clinical trials and analysing lon
 
 ```{=html}
 <div class="honeycomb" role="group" aria-label="Jump to a package">
-  <a href="#bayesDP"><img src="logos/bayesDP.svg" alt="bayesDP"></a>
-  <a href="#adaptDiag"><img src="logos/adaptDiag.svg" alt="adaptDiag"></a>
-  <a href="#joineR"><img src="logos/joineR.png" alt="joineR"></a>
-  <a href="#goldilocks"><img src="logos/goldilocks.png" alt="goldilocks"></a>
-  <a href="#joineRML"><img src="logos/joineRML.png" alt="joineRML"></a>
-  <a href="#asaData"><img src="logos/asaData.png" alt="asaData"></a>
-  <a href="#rqualify"><img src="logos/rqualify.png" alt="rqualify"></a>
+  <a href="#bayesDP"><img src="logos/bayesDP.svg" alt="bayesDP" data-github="graemeleehickey/bayesDP/HEAD/man/figures/bayesDP.svg"></a>
+  <a href="#adaptDiag"><img src="logos/adaptDiag.svg" alt="adaptDiag" data-github="graemeleehickey/adaptDiag/HEAD/man/figures/hex.svg"></a>
+  <a href="#joineR"><img src="logos/joineR.png" alt="joineR" data-github="graemeleehickey/joineR/HEAD/man/figures/hex.png"></a>
+  <a href="#goldilocks"><img src="logos/goldilocks.png" alt="goldilocks" data-github="graemeleehickey/goldilocks/HEAD/man/figures/hex.png"></a>
+  <a href="#joineRML"><img src="logos/joineRML.png" alt="joineRML" data-github="graemeleehickey/joineRML/HEAD/man/figures/hex.png"></a>
+  <a href="#asaData"><img src="logos/asaData.png" alt="asaData" data-github="graemeleehickey/asaData/HEAD/man/figures/logo.png"></a>
+  <a href="#rqualify"><img src="logos/rqualify.png" alt="rqualify" data-github="Medtronic-Biostatistics/rqualify/HEAD/man/figures/logo.png"></a>
 </div>
+<script>
+  // HEAD follows each repository's default branch. Keep the embedded badge until its replacement loads.
+  if (location.protocol !== 'file:') {
+    for (const badge of document.querySelectorAll('.honeycomb img[data-github]')) {
+      const latest = new Image();
+      latest.alt = badge.alt;
+      latest.referrerPolicy = 'no-referrer';
+      latest.onload = () => badge.replaceWith(latest);
+      latest.src = 'https://raw.githubusercontent.com/' + badge.dataset.github;
+    }
+  }
+</script>
 ```
 
 ::::
