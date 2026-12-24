@@ -20,8 +20,8 @@ format:
     theme: none
     minimal: true
     css: styles.css
-    include-before-body: _navigation.html
-    include-after-body: _footer.html
+    include-before-body: _includes/navigation.html
+    include-after-body: _includes/footer.html
     embed-resources: true
     toc: false
     anchor-sections: false

@@ -10,10 +10,9 @@ from pathlib import Path
 from subprocess import check_output
 
 
-ROOT = Path(__file__).resolve().parent.parent
-CHART_DIR = ROOT / "downloads"
-R_LOGO = ROOT / "downloads" / "r-logo.png"
-SNAPSHOT = ROOT / "downloads" / "monthly-counts.csv"
+DOWNLOADS = Path(__file__).resolve().parent
+R_LOGO = DOWNLOADS / "r-logo.png"
+SNAPSHOT = DOWNLOADS / "monthly-counts.csv"
 CRANLOGS = "https://cranlogs.r-pkg.org"
 FIRST_DAY = date(2012, 10, 1)
 
@@ -26,6 +25,7 @@ packages = [
     ("goldilocks", "#FFE66D"),
     ("rqualify", "#FF8C69"),
 ]
+
 
 def read_cranlogs(path):
     return json.loads(check_output([
@@ -100,7 +100,7 @@ def save_counts(rows):
         writer.writerows(rows)
 
 
-parser = argparse.ArgumentParser(description="Build the chart and table of CRANlogs downloads.")
+parser = argparse.ArgumentParser(description="Build the cumulative and monthly CRAN download charts and tables.")
 parser.add_argument("--cached", action="store_true", help="Use the saved monthly counts without fetching new data.")
 args = parser.parse_args()
 if args.cached:
@@ -287,18 +287,18 @@ def write_summary(filename, intro, column_title, totals):
     ranked = sorted(totals, key=totals.get, reverse=True)
     summary.extend(f"| {package} | {totals[package]:,} |" for package in ranked)
     summary.extend([f"| **Total** | **{sum(totals.values()):,}** |", "", "</details>", ""])
-    (ROOT / filename).write_text("\n".join(summary), encoding="utf-8")
+    (DOWNLOADS / filename).write_text("\n".join(summary), encoding="utf-8")
 
 
-(CHART_DIR / "chart.svg").write_text(render_chart(cumulative, dates, measure="Cumulative"), encoding="utf-8")
-(CHART_DIR / "monthly-chart.svg").write_text(render_chart(monthly, dates[1:], measure="Monthly"), encoding="utf-8")
+(DOWNLOADS / "chart.svg").write_text(render_chart(cumulative, dates, measure="Cumulative"), encoding="utf-8")
+(DOWNLOADS / "monthly-chart.svg").write_text(render_chart(monthly, dates[1:], measure="Monthly"), encoding="utf-8")
 
 current_total = sum(cumulative_totals.values())
 cumulative_intro = (
     f"**{current_total:,} downloads** recorded by [CRANlogs](https://cranlogs.r-pkg.org/) across seven packages from "
     f"{format_date(start_date)} to {format_date(end_date)}. Counts cover the RStudio CRAN mirror."
 )
-write_summary("_download-counts.qmd", cumulative_intro, "Cumulative downloads", cumulative_totals)
+write_summary("_cumulative.qmd", cumulative_intro, "Cumulative downloads", cumulative_totals)
 
 latest_total = sum(monthly_totals.values())
 period = f"in {month_name}"
@@ -310,5 +310,5 @@ monthly_intro = (
 )
 if partial_month:
     monthly_intro += " Dashed segments mark the partial month."
-write_summary("_monthly-download-counts.qmd", monthly_intro, "Downloads in the latest month", monthly_totals)
+write_summary("_monthly.qmd", monthly_intro, "Downloads in the latest month", monthly_totals)
 print(f"{current_total:,} cumulative downloads through {format_date(end_date)}; {latest_total:,} in the latest month")

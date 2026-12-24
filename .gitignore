@@ -1,10 +1,13 @@
 .DS_Store
-.quarto/
 .Rhistory
 .RData
 .Rproj.user/
+
+/.quarto/
+**/*.quarto_ipynb
 _site/
-_download-counts.qmd
-_monthly-download-counts.qmd
+
+downloads/_cumulative.qmd
+downloads/_monthly.qmd
 downloads/chart.svg
 downloads/monthly-chart.svg

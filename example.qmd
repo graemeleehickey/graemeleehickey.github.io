@@ -25,7 +25,7 @@ Move the slider to vary the weight. At full borrowing, both studies contribute e
 
 :::
 
-{{< include _borrowing.qmd >}}
+{{< include _includes/borrowing.qmd >}}
 
 ::::
 

@@ -17,7 +17,7 @@ description: "Cumulative and monthly CRANlogs download counts for seven R packag
 
 ::: {#cumulative-downloads}
 
-{{< include _download-counts.qmd >}}
+{{< include downloads/_cumulative.qmd >}}
 
 <figure class="downloads-figure">
   <a href="downloads/chart.svg"><img src="downloads/chart.svg" data-external="1" width="1800" height="1100" loading="lazy" alt="Open-Source R Tools for Clinical Biostatistics. Cumulative CRAN downloads over time for seven contributed R packages. Open the full-size figure or expand the table above for exact counts."></a>
@@ -28,7 +28,7 @@ description: "Cumulative and monthly CRANlogs download counts for seven R packag
 
 ::: {#monthly-downloads hidden=""}
 
-{{< include _monthly-download-counts.qmd >}}
+{{< include downloads/_monthly.qmd >}}
 
 <figure class="downloads-figure">
   <a href="downloads/monthly-chart.svg"><img src="downloads/monthly-chart.svg" data-external="1" width="1800" height="1100" loading="lazy" alt="Monthly CRAN downloads for seven contributed R packages. Open the full-size figure for the series or expand the table above for counts in the latest month."></a>

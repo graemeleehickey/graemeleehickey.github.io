@@ -1,7 +1,16 @@
-# Graeme L. Hickey’s GitHub Pages site
+# Statistical software in R
 
-The site highlights R packages for clinical biostatistics and includes a worked Bayesian borrowing example. The package downloads section covers seven packages using records from the RStudio CRAN mirror via [CRANlogs](https://cranlogs.r-pkg.org/).
+[Graeme L. Hickey’s website](https://graemeleehickey.github.io/) features R packages for clinical biostatistics, CRAN download counts, and an interactive example of Bayesian borrowing.
 
-The local build requires Python 3, curl, Quarto, and R with the knitr, rmarkdown, and jsonlite packages. Run `python3 downloads/refresh.py --cached` followed by `quarto render`, then open `_site/index.html`. Omit `--cached` to fetch current data and update `downloads/monthly-counts.csv`. Both chart views use the same monthly aggregation. The monthly view shows counts for each month and marks the latest month when incomplete.
+[GitHub Actions](.github/workflows/pages.yml) refreshes the counts and publishes the site daily and when you push to `main`.
 
-GitHub Actions rebuilds and publishes the site daily at 10:37 UTC, on pushes to `main`, and on manual runs of the **Publish GitHub Pages** workflow. It commits the input data when the counts or reporting date change, preserving a record of the data used and keeping the repository active during normal refreshes. These automated commits do not trigger another build. If the CRANlogs request fails, the last successful build remains online.
+## Build locally
+
+You’ll need Quarto, Python 3, and R with `knitr`, `rmarkdown`, and `jsonlite`. Run these commands from the repository root, then open `_site/index.html`.
+
+```sh
+python3 downloads/refresh.py --cached
+quarto render
+```
+
+To update the [saved counts](downloads/monthly-counts.csv) from [CRANlogs](https://cranlogs.r-pkg.org/) using `curl`, omit `--cached`.
