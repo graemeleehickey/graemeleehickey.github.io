@@ -1,0 +1,25 @@
+---
+pagetitle: "Package downloads"
+description: "Cumulative CRANlogs download counts for seven R packages."
+---
+
+<main>
+
+::: {.wrap .downloads}
+
+# Package downloads {#downloads}
+
+{{< include _download-counts.qmd >}}
+
+<figure class="downloads-figure">
+  <a href="downloads/chart.svg"><img src="downloads/chart.svg" data-external="1" width="1800" height="1100" loading="lazy" alt="Open-Source R Tools for Clinical Biostatistics. Cumulative CRAN downloads over time for seven contributed R packages. Open the full-size figure or expand the table above for exact counts."></a>
+  <figcaption>Click the figure to view it full size. <a href="https://commons.wikimedia.org/wiki/File:R_logo.svg">R logo</a> by The R Foundation, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, shown as a watermark.</figcaption>
+</figure>
+
+## Coverage of the counts
+
+The chart counts package file requests recorded by the Posit CRAN mirror. Repeat downloads and automated requests can contribute to the total. Downloads from other [CRAN mirrors](https://cran.r-project.org/mirrors.html) or distribution channels fall outside this series. [R Observatory](https://observe.rstats.dev/about/downloads) reports counts for some additional channels, such as r2u and openSUSE autoCRAN, with different coverage periods and counting methods.
+
+:::
+
+</main>

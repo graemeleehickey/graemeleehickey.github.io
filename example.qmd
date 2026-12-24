@@ -1,0 +1,66 @@
+---
+pagetitle: "How much should we borrow?"
+description: "A worked example of Bayesian borrowing for a binary endpoint."
+---
+
+<main>
+
+:::::: {.example-band}
+::::: {.wrap #example}
+
+[Worked example · bayesDP]{.eyebrow}
+
+# How much should we borrow?
+
+:::: {.demo}
+::: {.story}
+
+Suppose 12 of 60 participants in a trial have an event within a year, compared with 10 of 100 in a historical study. Everyone has complete follow-up.
+
+At half weight, the historical data contribute the equivalent of 5 events among 50 participants. With a uniform prior, this reduces the posterior mean of the one-year event risk from 21.0% to 16.1%.
+
+Move the slider to vary the weight. At full borrowing, both studies contribute equally per participant. How much borrowing is appropriate depends on how comparable the studies are.
+
+[How bayesDP estimates the weight →](https://graemeleehickey.github.io/bayesDP/articles/borrowing.html)
+
+:::
+
+{{< include _borrowing.qmd >}}
+
+::::
+
+<details>
+<summary>Reproduce the example in R</summary>
+
+For a prespecified weight α and a Beta(1, 1) prior, the posterior is Beta(13 + 10α, 49 + 90α). The figure shows its density and equal-tailed 95% credible interval. Set `alpha` to the slider value to compare the exact results with draws from [`bdpbinomial()`](https://graemeleehickey.github.io/bayesDP/reference/bdpbinomial.html).
+
+```r
+alpha <- 0.50
+a <- 13 + 10 * alpha
+b <- 49 + 90 * alpha
+a / (a + b)
+qbeta(c(0.025, 0.975), a, b)
+
+set.seed(4301)
+fit <- bayesDP::bdpbinomial(
+  y_t = 12, N_t = 60,
+  y0_t = 10, N0_t = 100,
+  a0 = 1, b0 = 1,
+  method = "fixed",
+  fix_alpha = TRUE,
+  alpha_max = alpha,
+  number_mcmc = 100000
+)
+draws <- fit$final$posterior
+mean(draws)
+quantile(draws, c(0.025, 0.975))
+
+sessionInfo()
+```
+
+</details>
+
+:::::
+::::::
+
+</main>

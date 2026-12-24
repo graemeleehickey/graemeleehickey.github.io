@@ -1,0 +1,18 @@
+<nav id="top" class="wrap" aria-label="Main">
+  <a class="mark" href="index.html" aria-label="Graeme L. Hickey, home">
+    <svg viewBox="0 0 38 32" width="36" height="32" fill="none" aria-hidden="true">
+      <path d="M1 5h10v6h9v8h9v7h8" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/>
+      <circle cx="29" cy="26" r="4.5" fill="#da632d" />
+    </svg>GLH
+  </a>
+  <a href="packages.html">R packages</a>
+  <a href="downloads.html">Downloads</a>
+  <a href="example.html">Worked example</a>
+  <a class="external" href="https://github.com/graemeleehickey">GitHub</a>
+</nav>
+<script>
+  const pageName = location.pathname.split('/').pop() || 'index.html';
+  for (const link of document.querySelectorAll('#top a')) {
+    if (link.getAttribute('href') === pageName) link.setAttribute('aria-current', 'page');
+  }
+</script>

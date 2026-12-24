@@ -1,4 +1,6 @@
+import argparse
 import base64
+import csv
 import json
 import math
 from collections import defaultdict
@@ -10,6 +12,7 @@ from subprocess import check_output
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "downloads" / "chart.svg"
 R_LOGO = ROOT / "downloads" / "r-logo.png"
+SNAPSHOT = ROOT / "downloads" / "monthly-counts.csv"
 CRANLOGS = "https://cranlogs.r-pkg.org"
 FIRST_DAY = date(2012, 10, 1)
 
@@ -79,7 +82,34 @@ def format_date(day):
     return f"{day.day} {day:%B %Y}"
 
 
-rows = monthly_counts()
+def load_counts():
+    names = [package for package, _ in packages]
+    with SNAPSHOT.open(encoding="utf-8", newline="") as saved:
+        return [
+            {"date": date.fromisoformat(row["date"]), **{name: int(row[name]) for name in names}}
+            for row in csv.DictReader(saved)
+        ]
+
+
+def save_counts(rows):
+    names = [package for package, _ in packages]
+    with SNAPSHOT.open("w", encoding="utf-8", newline="") as saved:
+        writer = csv.DictWriter(saved, fieldnames=["date", *names], lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+parser = argparse.ArgumentParser(description="Build the chart and table of CRANlogs downloads.")
+parser.add_argument("--cached", action="store_true", help="Use the saved monthly counts without fetching new data.")
+args = parser.parse_args()
+if args.cached:
+    rows = load_counts()
+else:
+    rows = monthly_counts()
+    if SNAPSHOT.exists() and rows[-1]["date"] < load_counts()[-1]["date"]:
+        raise ValueError("CRANlogs returned an earlier end date than the saved counts")
+    save_counts(rows)
+
 r_logo_uri = "data:image/png;base64," + base64.b64encode(R_LOGO.read_bytes()).decode("ascii")
 dates = [r["date"] for r in rows]
 start_date, end_date = dates[0], dates[-1]

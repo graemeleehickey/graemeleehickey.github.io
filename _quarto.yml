@@ -3,6 +3,9 @@ project:
   output-dir: _site
   render:
     - index.qmd
+    - packages.qmd
+    - downloads.qmd
+    - example.qmd
   resources:
     - downloads/chart.svg
 
@@ -16,6 +19,8 @@ format:
     theme: none
     minimal: true
     css: styles.css
+    include-before-body: _navigation.html
+    include-after-body: _footer.html
     embed-resources: true
     toc: false
     anchor-sections: false
