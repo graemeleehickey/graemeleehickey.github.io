@@ -4,4 +4,5 @@
 .RData
 .Rproj.user/
 _site/
-docs/search.json
+_download-counts.qmd
+downloads/chart.svg

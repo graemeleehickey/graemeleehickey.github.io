@@ -12,6 +12,7 @@ description: "R packages and worked examples for adaptive clinical trials, Bayes
     </svg>GLH
   </a>
   <a href="#packages">R packages</a>
+  <a href="#downloads">Downloads</a>
   <a href="#example">Worked example</a>
   <a class="external" href="https://github.com/graemeleehickey">GitHub</a>
 </nav>
@@ -155,6 +156,19 @@ Document the computing environment and the results of tests on R and its base an
 :::::
 ::::::
 :::::::
+
+::: {.wrap .downloads}
+
+## Package downloads {#downloads}
+
+{{< include _download-counts.qmd >}}
+
+<figure class="downloads-figure">
+  <a href="downloads/chart.svg"><img src="downloads/chart.svg" data-external="1" width="1800" height="1100" loading="lazy" alt="Open-Source R Tools for Clinical Biostatistics. Cumulative CRAN downloads over time for seven contributed R packages. Open the full-size figure or expand the table above for exact counts."></a>
+  <figcaption>Click the figure to view it full size. <a href="https://commons.wikimedia.org/wiki/File:R_logo.svg">R logo</a> by The R Foundation, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, shown as a watermark.</figcaption>
+</figure>
+
+:::
 
 :::::: {.example-band}
 ::::: {.wrap #example}

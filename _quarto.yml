@@ -1,8 +1,10 @@
 project:
   type: website
-  output-dir: docs
+  output-dir: _site
   render:
     - index.qmd
+  resources:
+    - downloads/chart.svg
 
 website:
   title: "Graeme L. Hickey"

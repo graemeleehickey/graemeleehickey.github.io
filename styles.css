@@ -146,6 +146,16 @@ nav a, .endlinks a { color: var(--ink); }
 .package p a:not(:first-child) { color: #48617a; }
 .package p a:nth-child(2) { border-left: 1px solid #bdcfdd; padding-left: 22px; }
 
+/* Package download chart */
+.downloads { padding-block: 24px 64px; }
+.downloads h2 { margin-bottom: 18px; }
+.downloads details { margin-top: 17px; }
+.downloads table { border-collapse: collapse; margin-top: 12px; font-variant-numeric: tabular-nums; }
+.downloads th, .downloads td { padding: 5px 18px 5px 0; border-bottom: 1px solid var(--line); }
+.downloads-figure { margin: 24px 0 0; }
+.downloads-figure img { width: 100%; height: auto; display: block; border-radius: 12px; }
+.downloads-figure figcaption { margin-top: 10px; font-size: .85rem; }
+
 /* Borrowing example */
 #example { padding-block: 64px; }
 #example h2 { margin: 17px 0 36px; }
@@ -219,6 +229,7 @@ pre.sourceCode { background: white; border: 1px solid var(--line); border-radius
   pre.sourceCode { font-size: .79rem; padding: 12px; }
 }
 @media(max-width: 480px) {
+  nav { font-size: .82rem; gap: 12px; }
   nav .external { display: none; }
   .package p a:first-child { width: 100%; }
 }
