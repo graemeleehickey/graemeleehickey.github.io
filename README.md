@@ -1,4 +1,4 @@
-# Statistical software in R
+# Graeme L. Hickey's GitHub Pages
 
 [Graeme L. Hickey’s website](https://graemeleehickey.github.io/) features R packages for clinical biostatistics, CRAN download counts, and an interactive example of Bayesian borrowing.
 
