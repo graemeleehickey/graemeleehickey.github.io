@@ -38,7 +38,7 @@ jobs:
         run: python3 downloads/refresh.py
       - name: Render the Quarto site
         run: quarto render
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
