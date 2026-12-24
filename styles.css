@@ -154,6 +154,10 @@ nav a[aria-current="page"]:not(.mark) { color: var(--blue); text-decoration: und
 .downloads h1 { margin: 0 0 18px; }
 .downloads h2 { margin: 38px 0 14px; font-size: clamp(1.6rem, 2.35vw, 2rem); }
 .downloads h2 + p { max-width: 50em; }
+.download-view { margin: 0 0 14px; padding: 0; border: 0; }
+.download-view legend { padding: 0; font-weight: 600; }
+.download-view label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-right: 16px; }
+.download-view input { accent-color: var(--blue); margin: 0; }
 .downloads details { margin-top: 17px; }
 .downloads table { border-collapse: collapse; margin-top: 12px; font-variant-numeric: tabular-nums; }
 .downloads th, .downloads td { padding: 5px 18px 5px 0; border-bottom: 1px solid var(--line); }

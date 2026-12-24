@@ -8,6 +8,7 @@ project:
     - example.qmd
   resources:
     - downloads/chart.svg
+    - downloads/monthly-chart.svg
 
 website:
   title: "Graeme L. Hickey"

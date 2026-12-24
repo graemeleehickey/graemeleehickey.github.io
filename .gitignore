@@ -5,4 +5,6 @@
 .Rproj.user/
 _site/
 _download-counts.qmd
+_monthly-download-counts.qmd
 downloads/chart.svg
+downloads/monthly-chart.svg

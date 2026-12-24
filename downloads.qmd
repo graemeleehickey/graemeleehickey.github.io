@@ -1,6 +1,6 @@
 ---
 pagetitle: "Package downloads"
-description: "Cumulative CRANlogs download counts for seven R packages."
+description: "Cumulative and monthly CRANlogs download counts for seven R packages."
 ---
 
 <main>
@@ -9,12 +9,49 @@ description: "Cumulative CRANlogs download counts for seven R packages."
 
 # Package downloads {#downloads}
 
+<fieldset id="download-view" class="download-view" hidden>
+  <legend>Download view</legend>
+  <label><input type="radio" name="download-view" value="cumulative" aria-controls="cumulative-downloads" checked> Cumulative</label>
+  <label><input type="radio" name="download-view" value="monthly" aria-controls="monthly-downloads"> Monthly</label>
+</fieldset>
+
+::: {#cumulative-downloads}
+
 {{< include _download-counts.qmd >}}
 
 <figure class="downloads-figure">
   <a href="downloads/chart.svg"><img src="downloads/chart.svg" data-external="1" width="1800" height="1100" loading="lazy" alt="Open-Source R Tools for Clinical Biostatistics. Cumulative CRAN downloads over time for seven contributed R packages. Open the full-size figure or expand the table above for exact counts."></a>
   <figcaption>Click the figure to view it full size. <a href="https://commons.wikimedia.org/wiki/File:R_logo.svg">R logo</a> by The R Foundation, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, shown as a watermark.</figcaption>
 </figure>
+
+:::
+
+::: {#monthly-downloads hidden=""}
+
+{{< include _monthly-download-counts.qmd >}}
+
+<figure class="downloads-figure">
+  <a href="downloads/monthly-chart.svg"><img src="downloads/monthly-chart.svg" data-external="1" width="1800" height="1100" loading="lazy" alt="Monthly CRAN downloads for seven contributed R packages. Open the full-size figure for the series or expand the table above for counts in the latest month."></a>
+  <figcaption>Click the figure to view it full size. <a href="https://commons.wikimedia.org/wiki/File:R_logo.svg">R logo</a> by The R Foundation, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, shown as a watermark.</figcaption>
+</figure>
+
+:::
+
+<script>
+  const downloadView = document.getElementById('download-view');
+  const cumulativeDownloads = document.getElementById('cumulative-downloads');
+  const monthlyDownloads = document.getElementById('monthly-downloads');
+
+  function showDownloadView() {
+    const showMonthly = downloadView.querySelector('input:checked').value === 'monthly';
+    cumulativeDownloads.hidden = showMonthly;
+    monthlyDownloads.hidden = !showMonthly;
+  }
+
+  downloadView.addEventListener('change', showDownloadView);
+  showDownloadView();
+  downloadView.hidden = false;
+</script>
 
 ## Coverage of the counts
 
